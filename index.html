@@ -4001,13 +4001,19 @@ function App() {
                 <div className="text-xs mt-1" style={{ color: "#6B7A99" }}>{t.completed}: {payrollOccurrences.filter((x) => x.status === "completed").length} / {payrollOccurrences.length}</div>
               </div>
               <div className="flex items-center gap-2">
-                <input
-                  type="month"
-                  value={payrollMonth}
-                  onChange={(e) => setPayrollMonth(e.target.value)}
-                  className="px-3 py-2 rounded-lg text-sm border font-medium"
+                <div
+                  className="px-3 py-2 rounded-lg text-sm border font-medium cursor-pointer"
                   style={{ borderColor: "#DDE3E8" }}
-                />
+                  onClick={(e) => e.currentTarget.querySelector("input")?.showPicker?.()}
+                >
+                  <input
+                    type="month"
+                    value={payrollMonth}
+                    onChange={(e) => setPayrollMonth(e.target.value)}
+                    className="w-full cursor-pointer outline-none bg-transparent"
+                    aria-label={t.payrollTitle}
+                  />
+                </div>
                 <button onClick={() => setPayrollOpen(false)} style={{ color: "#6B7A99" }}><X size={20} /></button>
               </div>
             </div>
